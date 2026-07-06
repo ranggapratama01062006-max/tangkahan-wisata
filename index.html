@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Explore Tangkahan</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+
+      background:#102a43;
+
+      color:white;
+
+      overflow-x:hidden;
+
+    }
+
+    /* LOGIN */
+
+    .login-page{
+
+      width:100%;
+
+      height:100vh;
+
+      background:
+      linear-gradient(rgba(0,0,0,0.5),
+      rgba(0,0,0,0.5)),
+
+      url('tangkahan.jpg');
+
+      background-size:cover;
+
+      background-position:center;
+
+      display:flex;
+
+      justify-content:center;
+
+      align-items:center;
+
+      padding:20px;
+
+    }
+
+    .login-box{
+
+      width:100%;
+
+      max-width:400px;
+
+      background:rgba(255,255,255,0.15);
+
+      backdrop-filter:blur(10px);
+
+      padding:40px;
+
+      border-radius:25px;
+
+      text-align:center;
+
+      box-shadow:0px 0px 20px rgba(0,0,0,0.5);
+
+      animation:fade 1.5s;
+
+    }
+
+    .login-box h1{
+
+      color:#f4d35e;
+
+      margin-bottom:15px;
+
+      font-size:40px;
+
+    }
+
+    .login-box p{
+
+      line-height:1.8;
+
+      margin-bottom:25px;
+
+    }
+
+    .login-box input{
+
+      width:100%;
+
+      padding:15px;
+
+      border:none;
+
+      border-radius:12px;
+
+      margin-bottom:20px;
+
+      font-size:16px;
+
+    }
+
+    .login-box button{
+
+      width:100%;
+
+      padding:15px;
+
+      border:none;
+
+      border-radius:12px;
+
+      background:#2ec4b6;
+
+      color:white;
+
+      font-size:18px;
+
+      cursor:pointer;
+
+      transition:0.4s;
+
+    }
+
+    .login-box button:hover{
+
+      background:#1b9aaa;
+
+      transform:scale(1.03);
+
+    }
+
+    /* WEBSITE */
+
+    .website{
+      display:none;
+    }
+
+    /* HEADER */
+
+    header{
+
+      width:100%;
+
+      height:100vh;
+
+      background:
+      linear-gradient(rgba(0,0,0,0.5),
+      rgba(0,0,0,0.5)),
+
+      url('background 2.jpg');
+
+      background-size:cover;
+
+      background-position:center;
+
+      display:flex;
+
+      justify-content:center;
+
+      align-items:center;
+
+      text-align:center;
+
+      padding:20px;
+
+    }
+
+    .hero{
+
+      animation:fade 2s;
+
+    }
+
+    .hero h1{
+
+      font-size:75px;
+
+      color:#f4d35e;
+
+      text-shadow:0px 0px 20px black;
+
+      margin-bottom:20px;
+
+    }
+
+    .hero p{
+
+      max-width:750px;
+
+      margin:auto;
+
+      line-height:1.8;
+
+      font-size:22px;
+
+    }
+
+    .hero button{
+
+      margin-top:30px;
+
+      padding:15px 35px;
+
+      border:none;
+
+      border-radius:40px;
+
+      background:#2ec4b6;
+
+      color:white;
+
+      font-size:18px;
+
+      cursor:pointer;
+
+      transition:0.4s;
+
+    }
+
+    .hero button:hover{
+
+      transform:scale(1.1);
+
+      background:#1b9aaa;
+
+    }
+
+    /* MENU */
+
+    .menu{
+
+      width:90%;
+
+      max-width:1200px;
+
+      margin:auto;
+
+      margin-top:-80px;
+
+      display:grid;
+
+      grid-template-columns:
+      repeat(auto-fit,minmax(250px,1fr));
+
+      gap:25px;
+
+      position:relative;
+
+      z-index:10;
+
+    }
+
+    .box{
+
+      background:white;
+
+      color:black;
+
+      border-radius:25px;
+
+      overflow:hidden;
+
+      transition:0.4s;
+
+      cursor:pointer;
+
+      box-shadow:0px 0px 20px rgba(0,0,0,0.4);
+
+    }
+
+    .box:hover{
+
+      transform:translateY(-10px);
+
+    }
+
+    .box img{
+
+      width:100%;
+
+      height:220px;
+
+      object-fit:cover;
+
+    }
+
+    .box-content{
+
+      padding:20px;
+
+    }
+
+    .box-content h2{
+
+      margin-bottom:15px;
+
+      color:#1b9aaa;
+
+    }
+
+    .box-content p{
+
+      line-height:1.7;
+
+    }
+
+    /* DETAIL */
+
+    .detail{
+
+      width:90%;
+
+      max-width:1100px;
+
+      margin:60px auto;
+
+      background:#1f4068;
+
+      border-radius:30px;
+
+      overflow:hidden;
+
+      box-shadow:0px 0px 20px rgba(0,0,0,0.4);
+
+      animation:fade 1s;
+
+    }
+
+    .detail img{
+
+      width:100%;
+
+      height:450px;
+
+      object-fit:cover;
+
+    }
+
+    .detail-content{
+
+      padding:35px;
+
+    }
+
+    .detail-content h1{
+
+      margin-bottom:20px;
+
+      color:#f4d35e;
+
+      font-size:45px;
+
+    }
+
+    .detail-content p{
+
+      line-height:2;
+
+      font-size:20px;
+
+    }
+
+    /* FOOTER */
+
+    footer{
+
+      text-align:center;
+
+      padding:35px;
+
+      background:#081c2c;
+
+      margin-top:50px;
+
+      color:#bbb;
+
+    }
+
+    /* ANIMASI */
+
+    @keyframes fade{
+
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+
+    }
+
+  </style>
+
+</head>
+<body>
+
+  <!-- LOGIN -->
+
+  <div class="login-page" id="loginPage">
+
+    <div class="login-box">
+
+      <h1>Tangkahan</h1>
+
+      <p>
+
+        Selamat datang di website wisata Tangkahan.
+        Silahkan login terlebih dahulu untuk masuk.
+
+      </p>
+
+      <input
+      type="text"
+      id="username"
+      placeholder="Masukkan Nama Anda">
+
+      <button onclick="login()">
+
+        Masuk Website
+
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- WEBSITE -->
+
+  <div class="website" id="website">
+
+    <!-- HEADER -->
+
+    <header>
+
+      <div class="hero">
+
+        <h1>Explore Tangkahan</h1>
+
+        <p>
+
+          Jelajahi keindahan alam Tangkahan yang dikenal sebagai
+          surga tersembunyi di Sumatera Utara.
+
+        </p>
+
+        <button onclick="scrollToContent()">
+
+          Jelajahi Sekarang
+
+        </button>
+
+      </div>
+
+    </header>
+
+    <!-- MENU -->
+
+    <section class="menu" id="menu">
+
+      <div class="box"
+      onclick="showInfo('lokasi')">
+
+        <img src="maps.jpg.jpeg">
+
+        <div class="box-content">
+
+          <h2>Lokasi</h2>
+
+          <p>
+            Dimana letak Tangkahan?
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="box"
+      onclick="showInfo('alam')">
+
+        <img src="hutan sungai.jpg">
+
+        <div class="box-content">
+
+          <h2>Keindahan Alam</h2>
+
+          <p>
+            Hutan dan sungai yang indah.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="box"
+      onclick="showInfo('gajah')">
+
+        <img src="gajah tangkahan.JPG">
+
+        <div class="box-content">
+
+          <h2>Wisata Gajah</h2>
+
+          <p>
+            Aktivitas terkenal di Tangkahan.
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="box"
+      onclick="showInfo('wisata')">
+
+        <img src="air terjun.jpg">
+
+        <div class="box-content">
+
+          <h2>Tempat Wisata</h2>
+
+          <p>
+            Sungai dan pemandian alam.
+          </p>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- DETAIL -->
+
+    <section class="detail" id="detailBox">
+
+      <img src="tangkahan.jpg">
+
+      <div class="detail-content">
+
+        <h1>Selamat Datang</h1>
+
+        <p>
+
+          Klik salah satu menu di atas untuk melihat
+          informasi lengkap tentang Tangkahan.
+
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+      Explore Tangkahan © 2026
+
+    </footer>
+
+  </div>
+
+  <script>
+
+    function login(){
+
+      let username =
+      document.getElementById("username").value;
+
+      if(username == ""){
+
+        alert("Masukkan nama terlebih dahulu!");
+
+      }
+
+      else{
+
+        alert("Selamat datang " + username);
+
+        document.getElementById("loginPage")
+        .style.display = "none";
+
+        document.getElementById("website")
+        .style.display = "block";
+
+      }
+
+    }
+
+    function scrollToContent(){
+
+      document.getElementById("menu")
+      .scrollIntoView({
+
+        behavior:"smooth"
+
+      });
+
+    }
+
+    function showInfo(topik){
+
+      let detail =
+      document.getElementById("detailBox");
+
+      if(topik == "lokasi"){
+
+        detail.innerHTML =
+
+        `
+        <img src="maps.jpg.jpeg">
+
+        <div class="detail-content">
+
+          <h1>Lokasi Tangkahan</h1>
+
+          <p>
+
+            Tangkahan berada di Kabupaten Langkat,
+            Sumatera Utara dan terkenal sebagai
+            surga tersembunyi di kawasan hutan tropis.
+
+          </p>
+
+        </div>
+        `;
+
+      }
+
+      else if(topik == "alam"){
+
+        detail.innerHTML =
+
+        `
+        <img src="hutan sungai.jpg">
+
+        <div class="detail-content">
+
+          <h1>Keindahan Alam</h1>
+
+          <p>
+
+            Tangkahan memiliki hutan tropis,
+            sungai jernih, dan udara yang sangat sejuk
+            sehingga cocok untuk wisata alam.
+
+          </p>
+
+        </div>
+        `;
+
+      }
+
+      else if(topik == "gajah"){
+
+        detail.innerHTML =
+
+        `
+        <img src="gajah tangkahan.jpg">
+
+        <div class="detail-content">
+
+          <h1>Wisata Gajah</h1>
+
+          <p>
+
+            Wisata gajah menjadi daya tarik utama
+            Tangkahan dimana pengunjung dapat
+            melihat dan memandikan gajah Sumatera.
+
+          </p>
+
+        </div>
+        `;
+
+      }
+
+      else if(topik == "wisata"){
+
+        detail.innerHTML =
+
+        `
+        <img src="air terjun.jpg">
+
+        <div class="detail-content">
+
+          <h1>Tempat Wisata</h1>
+
+          <p>
+
+            Pengunjung dapat menikmati sungai,
+            air terjun, tubing, serta pemandian alam
+            yang sangat indah di Tangkahan.
+
+          </p>
+
+        </div>
+        `;
+
+      }
+
+    }
+
+  </script>
+
+</body>
+</html>
